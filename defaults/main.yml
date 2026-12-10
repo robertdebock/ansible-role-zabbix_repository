@@ -6,6 +6,7 @@
 zabbix_repository_version_major: "7.0"
 
 # The `zabbix_repository_version_minor` is the revision of the `zabbix-release` package, a single numerical value.
+# Enterprise Linux always uses the `latest` release package, because the revisions differ per major version.
 zabbix_repository_version_minor: 5
 
 # An extra package is required for RHEL9 (`crypto-policies-scripts`).

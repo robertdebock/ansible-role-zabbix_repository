@@ -52,6 +52,7 @@ The default values for the variables are set in [`defaults/main.yml`](https://gi
 zabbix_repository_version_major: "7.0"
 
 # The `zabbix_repository_version_minor` is the revision of the `zabbix-release` package, a single numerical value.
+# Enterprise Linux always uses the `latest` release package, because the revisions differ per major version.
 zabbix_repository_version_minor: 5
 
 # An extra package is required for RHEL9 (`crypto-policies-scripts`).
@@ -89,7 +90,7 @@ This role has been tested on these [container images](https://hub.docker.com/u/r
 
 |container|tags|
 |---------|----|
-|[EL](https://hub.docker.com/r/robertdebock/enterpriselinux)|9|
+|[EL](https://hub.docker.com/r/robertdebock/enterpriselinux)|all|
 |[Debian](https://hub.docker.com/r/robertdebock/debian)|all|
 
 The minimum version of Ansible (ansible-core) required is 2.20, tests are done with the latest release of ansible-core.

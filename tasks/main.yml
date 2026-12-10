@@ -97,6 +97,17 @@
         key: "https://repo.zabbix.com/zabbix-official-repo.key"
       when:
         - ansible_facts['pkg_mgr'] in [ "dnf", "yum", "zypper", "dnf5" ]
+        - ansible_facts['os_family'] != "RedHat" or ansible_facts['distribution_major_version'] | int < 10
+
+    # EL 10 has OpenPGP v6 keys in its rpm database, which the gpg based rpm_key module cannot handle, and rejects the
+    # SHA-1 signed key above. The release package ships a newer key.
+    - name: Trust repository GPG key (rpm, EL 10)  # noqa command-instead-of-module
+      ansible.builtin.command:
+        cmd: rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-ZABBIX-B5333005
+      changed_when: false
+      when:
+        - ansible_facts['os_family'] == "RedHat"
+        - ansible_facts['distribution_major_version'] | int >= 10
 
 - name: Fail when yum/dnf, apt and zypper are skipped
   ansible.builtin.fail:
